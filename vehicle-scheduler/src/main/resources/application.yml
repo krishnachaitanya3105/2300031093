@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: vehicle-scheduler
+  # Jackson: serialize dates as ISO-8601 strings, not timestamps
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    root: INFO
+    com.affordmed: DEBUG
+    reactor.netty: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# External APIs Configuration
+external-api:
+  base-url: http://20.244.56.144/evaluation-service
+  logging-api: /logs
+  depots-api: /depots
+  vehicles-api: /vehicles
+  notifications-api: /notifications
+  timeout-seconds: 30
+  retry-attempts: 2
+  retry-delay-ms: 500
+
+# Authentication — token is injected via @ConfigurationProperties, never hardcoded in code
+auth:
+  token: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJNYXBDbGFpbXMiOnsiYXVkIjoiaHR0cDovLzIwLjI0NC41Ni4xNDQvZXZhbHVhdGlvbi1zZXJ2aWNlIiwiZW1haWwiOiIyMzAwMDMxMDkzY3NlaDFAZ21haWwuY29tIiwiZXhwIjoxNzgwMTI1NjE1LCJpYXQiOjE3ODAxMjQ3MTUsImlzcyI6IkFmZm9yZCBNZWRpY2FsIFRlY2hub2xvZ2llcyBQcml2YXRlIExpbWl0ZWQiLCJqdGkiOiI2NGYwZTk5Ny01OWU5LTRhZTEtOWM3NS05NGE1ODY0NDQ0NzciLCJsb2NhbGUiOiJlbi1JTiIsIm5hbWUiOiJrZWRhcmlzZXR0aSBrcmlzaG5hIGNoYWl0YW55YSIsInN1YiI6ImFjNGI2ZGVmLWViMWYtNDIyOC05MzVhLTkxOWNkYWY0M2RkNCJ9LCJlbWFpbCI6IjIzMDAwMzEwOTNjc2VoMUBnbWFpbC5jb20iLCJuYW1lIjoia2VkYXJpc2V0dGkga3Jpc2huYSBjaGFpdGFueWEiLCJyb2xsTm8iOiIyMzAwMDMxMDkzIiwiYWNjZXNzQ29kZSI6IkF2ckFBSyIsImNsaWVudElEIjoiYWM0YjZkZWYtZWIxZi00MjI4LTkzNWEtOTE5Y2RhZjQzZGQ0IiwiY2xpZW50U2VjcmV0IjoiQVJaR0tOeUd0SlhBZUNmWCJ9._qmw0Po_7M0vBpEW5Z7CjFGQrIhV_WwYgmx-fWwvMIQ"
+
+# Application Settings
+application:
+  scheduling:
+    max-vehicles-per-depot: 1000
+    knapsack-algorithm-enabled: true
